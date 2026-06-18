@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹 리디자인 마스터 클래스 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #FDFBF7;
+            color: #2D3748;
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-link.active {
+            color: #D97706;
+            font-weight: 700;
+            border-left: 4px solid #D97706;
+        }
+
+        .fold-guide {
+            border: 2px dashed #CBD5E0;
+            position: relative;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .fold-label {
+            position: absolute;
+            bottom: -25px;
+            right: 0;
+            font-size: 12px;
+            color: #A0AEC0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CBD5E0;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <!-- 사이드바 내비게이션 -->
+    <nav class="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-100 p-8 hidden lg:flex flex-col z-50">
+        <div class="mb-10">
+            <h1 class="text-xl font-bold text-gray-800 leading-tight">Web Redesign<br><span class="text-amber-600">Master Class</span></h1>
+            <p class="text-xs text-gray-400 mt-2">v1.0 Guide Application</p>
+        </div>
+        
+        <div class="space-y-6 flex-grow">
+            <a href="#intro" class="nav-link block pl-4 text-gray-500 hover:text-amber-600 transition-colors">오리엔테이션</a>
+            <a href="#step1" class="nav-link block pl-4 text-gray-500 hover:text-amber-600 transition-colors">Step 1. 프로젝트 시작</a>
+            <a href="#step2" class="nav-link block pl-4 text-gray-500 hover:text-amber-600 transition-colors">Step 2. 화면 설계</a>
+            <a href="#step3" class="nav-link block pl-4 text-gray-500 hover:text-amber-600 transition-colors">Step 3. 디자인 시스템</a>
+            <a href="#step4" class="nav-link block pl-4 text-gray-500 hover:text-amber-600 transition-colors">Step 4. 실무 디테일</a>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-gray-100">
+            <a href="https://www.figma.com/board/BCidqgHKOlFJ1NgXS8PMSH/UIUX-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EC%BB%A8%EC%85%89-%EB%8F%84%EC%B6%9C?node-id=493-644&t=RyW3pDpiTXeV4LXH-0" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full py-3 px-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold transition-all duration-200 text-sm shadow-md hover:shadow-lg group">
+                <span class="mr-2">피그잼 이동</span>
+                <svg class="w-4 h-4 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-1 lg:ml-64 p-4 md:p-12 max-w-6xl mx-auto">
+        
+        <!-- Orientation 섹션 -->
+        <section id="intro" class="mb-20 pt-10">
+            <div class="bg-amber-50 rounded-3xl p-8 md:p-12 border border-amber-100">
+                <h2 class="text-3xl font-bold mb-4">💡 플로우차트 읽는 법</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed max-w-2xl">
+                    본 가이드는 효율적인 리디자인을 위해 규격화된 기호를 사용합니다. 각 단계로 넘어가기 전, 아래의 약속된 기호를 숙지하면 프로세스의 깊이를 더 쉽게 이해할 수 있습니다.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-yellow-400 mr-4 shadow-inner"></div>
+                        <div>
+                            <p class="font-bold text-sm">원형</p>
+                            <p class="text-xs text-gray-500">큰 카테고리</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm flex items-center">
+                        <div class="w-10 h-10 rounded-lg bg-blue-300 mr-4 shadow-inner"></div>
+                        <div>
+                            <p class="font-bold text-sm">파란 사각형</p>
+                            <p class="text-xs text-gray-500">작은 카테고리</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm flex items-center">
+                        <div class="w-10 h-10 rounded-lg bg-green-200 mr-4 shadow-inner"></div>
+                        <div>
+                            <p class="font-bold text-sm">초록 사각형</p>
+                            <p class="text-xs text-gray-500">세부 사항</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm flex items-center">
+                        <div class="w-10 h-10 transform rotate-45 bg-purple-200 mr-4 shadow-inner"></div>
+                        <div>
+                            <p class="font-bold text-sm">다각형</p>
+                            <p class="text-xs text-gray-500">조건/분기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1 섹션 -->
+        <section id="step1" class="mb-24 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <span class="px-4 py-1 bg-amber-100 text-amber-700 text-sm font-bold rounded-full mr-4">Step 01</span>
+                <h2 class="text-3xl font-bold">프로젝트의 시작</h2>
+            </div>
+            <p class="text-gray-600 mb-10 leading-relaxed">리디자인의 근거를 마련하는 핵심 단계입니다. 막연한 직감이 아닌, 철저한 조사와 분석을 통해 디자인의 방향성을 수립합니다.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <div class="step-card bg-white p-8 rounded-2xl">
+                        <h3 class="font-bold text-lg mb-4 flex items-center">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span> 트렌드 및 제품 상세 조사
+                        </h3>
+                        <ul class="space-y-4 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <span class="font-bold text-blue-500 mr-2">01</span>
+                                <span><strong>경쟁사 분석:</strong> 이미지를 스크랩하고 UX/UI 패턴을 파헤칩니다.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-bold text-blue-500 mr-2">02</span>
+                                <span><strong>레퍼런스 탐색:</strong> 장점이 돋보이는 사이트를 분석하여 벤치마킹 요소를 찾습니다.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-bold text-blue-500 mr-2">03</span>
+                                <span><strong>비교 및 단점 도출:</strong> 우리 사이트의 가독성, 아이덴티티 부족 문제를 구체화합니다.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="step-card bg-white p-8 rounded-2xl">
+                        <h3 class="font-bold text-lg mb-4 flex items-center text-red-500">
+                            <span class="w-2 h-2 bg-red-400 rounded-full mr-2"></span> 홈페이지 단점 리스트
+                        </h3>
+                        <p class="text-sm text-gray-500 mb-4">가장 많이 지적되는 UX/UI 결함 요소입니다.</p>
+                        <div class="space-y-2">
+                            <div class="w-full bg-gray-100 rounded-full h-4 relative">
+                                <div class="bg-red-400 h-4 rounded-full" style="width: 85%"></div>
+                                <span class="absolute right-2 top-0 text-[10px] text-white font-bold">가독성 저하 85%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-4 relative">
+                                <div class="bg-amber-400 h-4 rounded-full" style="width: 70%"></div>
+                                <span class="absolute right-2 top-0 text-[10px] text-white font-bold">정보 배치 부적절 70%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-4 relative">
+                                <div class="bg-gray-400 h-4 rounded-full" style="width: 60%"></div>
+                                <span class="absolute right-2 top-0 text-[10px] text-white font-bold">브랜드 미스매치 60%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <h3 class="font-bold text-center mb-6 text-gray-700">조사 및 분석 업무 가중치</h3>
+                    <div class="chart-container">
+                        <canvas id="step1Chart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-gray-400 mt-6">분석의 깊이가 디자인의 설득력을 결정합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2 섹션 -->
+        <section id="step2" class="mb-24 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <span class="px-4 py-1 bg-blue-100 text-blue-700 text-sm font-bold rounded-full mr-4">Step 02</span>
+                <h2 class="text-3xl font-bold">화면 설계 및 레이아웃</h2>
+            </div>
+            <p class="text-gray-600 mb-10 leading-relaxed">디자인의 효율성을 극대화하기 위해 '위계'를 정하고 '뼈대'를 세우는 작업입니다. 특히 한눈에 보이는 영역(Above the Fold)을 정의하는 것이 핵심입니다.</p>
+
+            <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
+                <div class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">📐 작업 환경 세팅 가이드</h3>
+                        <div class="space-y-6">
+                            <div class="p-4 bg-blue-50 rounded-xl border-l-4 border-blue-400">
+                                <p class="font-bold text-blue-800 text-sm mb-1">사이즈: 1920 * 950 px</p>
+                                <p class="text-xs text-blue-600">사용자에게 한눈에 보이는 영역을 체크하고 PDF 추출 편의성을 고려한 최적의 수치입니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <p class="text-sm font-bold text-gray-400 mb-4">Above the Fold 시뮬레이션</p>
+                        <div class="w-full max-w-xs aspect-[1920/1500] bg-gray-200 rounded-t-lg p-2 overflow-hidden shadow-inner">
+                            <div class="fold-guide w-full h-[63%] rounded border-2 border-amber-400 flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-[10px] font-bold text-amber-600">MAIN VIEW</p>
+                                    <p class="text-[8px] text-amber-500">950px Height Line</p>
+                                </div>
+                                <div class="fold-label">950px Limit</div>
+                            </div>
+                            <div class="w-full h-[37%] bg-white opacity-50 mt-1 flex items-center justify-center">
+                                <p class="text-[8px] text-gray-400">Scrollable Area</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-8 text-center italic">"가장 중요한 정보는 반드시 950px 라인 위쪽에 배치하세요."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3 섹션 -->
+        <section id="step3" class="mb-24 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <span class="px-4 py-1 bg-green-100 text-green-700 text-sm font-bold rounded-full mr-4">Step 03</span>
+                <h2 class="text-3xl font-bold">디자인 시스템 구축</h2>
+            </div>
+            <p class="text-gray-600 mb-10 leading-relaxed">일관성 있는 디자인을 위해 타이포그래피, 여백, 컬러의 규칙을 정립합니다. 이 시스템은 프로젝트의 속도와 퀄리티를 보장합니다.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-green-200 transition-colors">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold mb-6">Aa</div>
+                    <h4 class="font-bold mb-3">타이포그래피</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">폰트 사이즈, 두께, 색상을 수치화하여 등록합니다. 제목과 본문의 명확한 대비를 고려하세요.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-green-200 transition-colors">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold mb-6">#</div>
+                    <h4 class="font-bold mb-3">여백 및 그리드</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">섹션 간 여백 비율, 그리드 스타일을 지정합니다. 반복되는 요소의 일정한 간격이 전문성을 만듭니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 hover:border-green-200 transition-colors">
+                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold mb-6">●</div>
+                    <h4 class="font-bold mb-3">아이콘 & 이미지</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">아이콘 사이즈, 이미지 비율(1:1, 4:3 등)을 등록하여 전체적인 통일감을 확보합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4 섹션 -->
+        <section id="step4" class="mb-24 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <span class="px-4 py-1 bg-purple-100 text-purple-700 text-sm font-bold rounded-full mr-4">Step 04</span>
+                <h2 class="text-3xl font-bold">실무 디자인 디테일</h2>
+            </div>
+            <p class="text-gray-600 mb-10 leading-relaxed">마지막으로 브랜드의 성격을 입히고 사용성을 극대화하는 디테일 규칙을 적용합니다. 작은 디테일이 완성도를 결정합니다.</p>
+
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100">
+                    <h3 class="text-xl font-bold mb-8 flex items-center">
+                        🎨 브랜드 컬러 시스템
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="space-y-3">
+                            <div class="h-24 rounded-2xl shadow-inner bg-amber-600"></div>
+                            <div class="text-center">
+                                <p class="font-bold text-sm">Main Color</p>
+                                <p class="text-[10px] text-gray-400">브랜드 아이덴티티 중심</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="h-24 rounded-2xl shadow-inner bg-gray-400"></div>
+                            <div class="text-center">
+                                <p class="font-bold text-sm">Sub Color</p>
+                                <p class="text-[10px] text-gray-400">메인 컬러 보조 및 배경</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="h-24 rounded-2xl shadow-inner bg-blue-500"></div>
+                            <div class="text-center">
+                                <p class="font-bold text-sm">Point Color</p>
+                                <p class="text-[10px] text-gray-400">강조 및 CTA 버튼용</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-3xl border border-gray-100">
+                        <h4 class="font-bold mb-6 flex items-center text-sm">
+                            <span class="w-2 h-2 bg-purple-400 rounded-full mr-2"></span> 디자인 일관성 툴팁
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors cursor-help group">
+                                <span class="text-sm text-gray-600">이미지 형태 통일 (직각 vs 라운드)</span>
+                                <div class="flex space-x-2">
+                                    <div class="w-6 h-6 bg-gray-200 rounded-none border border-gray-300"></div>
+                                    <div class="w-6 h-6 bg-gray-200 rounded-lg border border-gray-300"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors cursor-help">
+                                <span class="text-sm text-gray-600">일관된 컬러 계열 (톤앤매너)</span>
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 rounded-full bg-amber-200 border-2 border-white"></div>
+                                    <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-white"></div>
+                                    <div class="w-6 h-6 rounded-full bg-amber-600 border-2 border-white"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition-colors cursor-help">
+                                <span class="text-sm text-gray-600">일관된 선 굵기 사용</span>
+                                <div class="space-y-1">
+                                    <div class="w-8 h-[1px] bg-gray-800"></div>
+                                    <div class="w-8 h-[2px] bg-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-900 p-8 rounded-3xl text-white">
+                        <h4 class="font-bold mb-4">가독성 확보 전략</h4>
+                        <p class="text-sm text-gray-400 mb-6">배경색에 따른 텍스트 대비 규칙입니다.</p>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-white text-gray-900 rounded-xl">
+                                <p class="text-xs font-bold mb-1 italic">Light Background</p>
+                                <p class="text-sm">어두운 텍스트를 사용하여 명도를 확보합니다.</p>
+                            </div>
+                            <div class="p-4 bg-gray-800 text-white rounded-xl border border-gray-700">
+                                <p class="text-xs font-bold mb-1 italic text-amber-400">Dark Background</p>
+                                <p class="text-sm">밝은 텍스트를 사용하여 가독성을 지킵니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Step 1 Chart - Radar Chart for Analysis Effort
+            const ctx1 = document.getElementById('step1Chart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'radar',
+                data: {
+                    labels: ['경쟁사 분석', '레퍼런스 탐색', '제품 심층 조사', '단점 도출', '기획 근거'],
+                    datasets: [{
+                        label: '조사 가중치',
+                        data: [90, 85, 70, 95, 80],
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: 'rgba(217, 119, 6, 1)',
+                        pointBackgroundColor: 'rgba(217, 119, 6, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Navigation Active State Logic
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
